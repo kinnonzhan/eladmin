@@ -22,6 +22,16 @@ public class StringUtilsTest {
     }
 
     @Test
+    public void testToCamelCaseFromSnakeCase() {
+        assertEquals("helloWorld", toCamelCase("hello_world"));
+    }
+
+    @Test
+    public void testToCamelCaseEmptyString() {
+        assertEquals("", toCamelCase(""));
+    }
+
+    @Test
     public void testToCapitalizeCamelCase() {
         assertNull(StringUtils.toCapitalizeCamelCase(null));
         assertEquals("HelloWorld", toCapitalizeCamelCase("hello_world"));
