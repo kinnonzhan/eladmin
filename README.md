@@ -108,6 +108,21 @@ test
 - eladmin-generator 系统代码生成模块
 ```
 
+#### 本地测试
+
+后端测试位于各模块的 `src/test/java`。根 `pom.xml` 将 Maven Surefire 的 `skip` 设为 `true`，直接运行 `mvn test` 时会跳过测试，日志显示 `Tests are skipped.`。`-DskipTests=false` 和 `-Dmaven.test.skip=false` 无法覆盖这里的配置。
+
+1. 准备一个独立的项目副本。在副本的根 `pom.xml` 中，将 `maven-surefire-plugin` 配置里的 `<skip>true</skip>` 改为 `<skip>false</skip>`。POM 的临时改动留在该副本中。
+2. 在副本的仓库根目录运行下面的命令。`EncryptUtilsTest` 位于 `eladmin-common`，可以独立运行。
+
+   ```bash
+   mvn -pl eladmin-common -am test -Dtest=EncryptUtilsTest
+   ```
+
+3. 在 Surefire 汇总中确认 `Tests run: 2`，且 `Failures`、`Errors`、`Skipped` 均为 `0`。详细报告位于 `eladmin-common/target/surefire-reports/`。
+
+单独运行 `StringUtilsTest` 前，需要给 `SpringBeanHolder` 设置测试用 `ApplicationContext`，并在其中注册 `Ip2regionSearcher` bean。`testGetIP` 要求测试 JVM 将本机名解析为 IPv4 回环地址 `127.0.0.1`，`testGetWeekDay` 需要英文区域设置（例如 `en-US`）。
+
 #### 特别鸣谢
 
 - 感谢 [PanJiaChen](https://github.com/PanJiaChen/vue-element-admin) 大佬提供的前端模板
